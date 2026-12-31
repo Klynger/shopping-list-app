@@ -6,6 +6,7 @@ import { useIntl } from 'react-intl'
 import * as api from '../api/endpoints.ts'
 import { Button, EmptyState, ErrorText, Loading, TextField } from '../components/ui.tsx'
 import { useFormatError } from '../i18n/useFormatError.ts'
+import { ASSUMED_TIMEZONE } from '../timezone.ts'
 
 export function HomePage() {
   return (
@@ -97,7 +98,7 @@ function CreateGroupForm() {
   const navigate = useNavigate()
   const [name, setName] = useState('')
   const create = useMutation({
-    mutationFn: (groupName: string) => api.createGroup(groupName),
+    mutationFn: (groupName: string) => api.createGroup({ name: groupName, timezone: ASSUMED_TIMEZONE }),
     onSuccess: async ({ groupId }) => {
       setName('')
       await queryClient.invalidateQueries({ queryKey: api.queryKeys.groups })

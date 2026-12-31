@@ -15,6 +15,7 @@ export type RegisterForm = {
   lastName: string
   username: string
   password: string
+  timezone: string
 }
 
 export type LoginForm = {
@@ -57,8 +58,13 @@ export async function listGroups() {
   return (await request<GroupMember[] | null>('GET', '/groups')) ?? []
 }
 
-export function createGroup(name: string) {
-  return request<{ groupId: string; userId: string }>('POST', '/groups', { name })
+export type CreateGroupForm = {
+  name: string
+  timezone: string
+}
+
+export function createGroup(form: CreateGroupForm) {
+  return request<{ groupId: string; userId: string }>('POST', '/groups', form)
 }
 
 export async function listGroupMembers(groupId: string) {

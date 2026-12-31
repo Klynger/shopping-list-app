@@ -6,13 +6,20 @@ import * as api from '../api/endpoints.ts'
 import { useAuth } from '../auth/useAuth.ts'
 import { Button, ErrorText, TextField } from '../components/ui.tsx'
 import { useFormatError } from '../i18n/useFormatError.ts'
+import { ASSUMED_TIMEZONE } from '../timezone.ts'
 
 export function RegisterPage() {
   const { login } = useAuth()
   const { formatMessage } = useIntl()
   const formatError = useFormatError()
   const navigate = useNavigate()
-  const [form, setForm] = useState<api.RegisterForm>({ name: '', lastName: '', username: '', password: '' })
+  const [form, setForm] = useState<api.RegisterForm>({
+    name: '',
+    lastName: '',
+    username: '',
+    password: '',
+    timezone: ASSUMED_TIMEZONE,
+  })
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
